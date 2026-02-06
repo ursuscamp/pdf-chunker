@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  pdf-chunker:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./output:/tmp/pdf_chunker/output
+    restart: unless-stopped
