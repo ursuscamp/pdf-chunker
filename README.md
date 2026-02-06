@@ -6,19 +6,33 @@ I built this for my own special personal usecase.
 
 ## Quick Start
 
-### With Docker
+### With Docker Hub
 
 ```bash
-# Build
-docker build -t pdf-chunker .
-
-# Run
-docker run -p 5000:5000 -v $(pwd)/output:/tmp/pdf_chunker/output pdf-chunker
+docker pull yourusername/pdf-chunker
+docker run -p 5000:5000 -v $(pwd)/output:/tmp/pdf_chunker/output yourusername/pdf-chunker
 ```
 
-Then open http://localhost:5000 in your browser.
+### With GHCR (GitHub Container Registry)
 
-### Without Docker
+```bash
+docker pull ghcr.io/yourusername/pdf-chunker
+docker run -p 5000:5000 -v $(pwd)/output:/tmp/pdf_chunker/output ghcr.io/yourusername/pdf-chunker
+```
+
+### With Docker Compose
+
+```yaml
+services:
+  pdf-chunker:
+    image: yourusername/pdf-chunker
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./output:/tmp/pdf_chunker/output
+```
+
+### Local Development
 
 ```bash
 pip install -r requirements.txt
